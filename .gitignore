@@ -1,0 +1,30 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Backup archives
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+
+# Local backup directories
+backups/
+reports/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+coverage/

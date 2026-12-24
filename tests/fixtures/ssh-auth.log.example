@@ -1,0 +1,9 @@
+Dec 22 10:15:01 example-host sshd[1001]: Failed password for invalid user admin from 192.0.2.10 port 50101 ssh2
+Dec 22 10:15:05 example-host sshd[1002]: Failed password for root from 192.0.2.10 port 50102 ssh2
+Dec 22 10:15:08 example-host sshd[1003]: Failed publickey for admin from 192.0.2.10 port 50103 ssh2
+Dec 22 10:15:11 example-host sshd[1004]: Failed keyboard-interactive/pam for test from 192.0.2.20 port 50104 ssh2
+Dec 22 10:15:15 example-host sshd[1005]: Failed password for admin from 192.0.2.20 port 50105 ssh2
+Dec 22 10:15:18 example-host sshd[1006]: Failed password for root from 192.0.2.30 port 50106 ssh2
+Dec 22 10:15:20 example-host sshd[1007]: Failed password for guest from 192.0.2.10 port 50107 ssh2
+Dec 22 10:15:25 example-host sshd[1008]: Failed password for invalid user test from 192.0.2.20 port 50108 ssh2
+Dec 22 10:16:00 example-host sshd[1009]: Accepted password for admin from 192.0.2.40 port 50109 ssh2

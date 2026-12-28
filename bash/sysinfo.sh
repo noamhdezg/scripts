@@ -7,7 +7,8 @@ KERNEL=$(uname -r)
 ARCHITECTURE=$(uname -m)
 OPERATING_SYSTEM=$(
     if [ -r /etc/os-release ]; then
-        . /etc/os-release
+        # shellcheck source=/etc/os-release
+	. /etc/os-release
         printf '%s' "$PRETTY_NAME"
     else
         printf '%s' "Unknown"

@@ -43,7 +43,7 @@ fi
 
 # Extract information from the passwd record
 # gecos gets optional user information (mail, phone...)
-IFS=: read -r name _ uid gid gecos home shell <<< "$record"
+IFS=: read -r _ _ _ _ _ home _ <<< "$record"
 
 # Display UID, GID and groups
 echo

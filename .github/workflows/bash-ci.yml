@@ -37,4 +37,4 @@ jobs:
       - name: Run ShellCheck
         run: |
           find bash -type f -name '*.sh' -print0 \
-             | xargs -0 -r shellcheck -x -s bash
+            | xargs -0 -r shellcheck -x -s bash     

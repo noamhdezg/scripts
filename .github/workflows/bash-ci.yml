@@ -1,0 +1,40 @@
+name: Bash CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  bash-validation:
+    name: ShellCheck and Bash syntax
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+
+      - name: Validate Bash syntax
+        shell: bash
+        run: |
+          while IFS= read -r -d '' script; do
+            echo "Checking $script"
+            bash -n "$script"
+          done < <(find bash -type f -name '*.sh' -print0)
+
+      - name: Run ShellCheck
+        run: |
+          find bash -type f -name '*.sh' -print0 \
+            | xargs -0 -r shellcheck -s bash

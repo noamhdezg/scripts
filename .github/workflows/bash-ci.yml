@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   bash-validation:
-    name: ShellCheck and Bash syntax
+    name: ShellCheck, Bash syntax and Bats
     runs-on: ubuntu-latest
 
     steps:
@@ -25,6 +25,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes shellcheck
+
+      - name: Install Bats
+        run: |
+          sudo apt-get install --yes bats
 
       - name: Validate Bash syntax
         shell: bash
@@ -37,4 +41,7 @@ jobs:
       - name: Run ShellCheck
         run: |
           find bash -type f -name '*.sh' -print0 \
-            | xargs -0 -r shellcheck -x -s bash     
+            | xargs -0 -r shellcheck -x -s bash
+
+      - name: Run Bats tests
+        run: bats tests/bash
